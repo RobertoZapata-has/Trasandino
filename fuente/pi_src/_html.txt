@@ -1,0 +1,21 @@
+<div class="ov safe" id="title" hidden>
+    <div class="sub">CAPÍTULO 6 · PUENTE DEL INCA</div>
+    <h1>TRASANDINO</h1>
+    <div class="line">El 15 de agosto de 1965, a las dos de la tarde, un alud bajó del cerro y se llevó el Hotel Termas. Ese día, una mucama tenía que estar adentro.</div>
+    <div class="warn">Juego de terror. Mejor con auriculares.</div>
+    <button class="pbtn" id="start" type="button">EMPEZAR</button>
+    <a class="back" href="index.html">← Capítulos</a>
+  </div>
+  <div class="ov safe" id="intro" hidden>
+    <p class="small">PUENTE DEL INCA · HOY</p>
+    <p>Pedro baja del micro en Puente del Inca. Del otro lado del puente de piedra quedan la estación, la capilla y lo que dejó el alud.</p>
+    <p>El Futre le debe una desde 1934. Esta noche, dice, la va a pagar.</p>
+  </div>
+  <div class="ov safe" id="end" hidden>
+    <div class="k">CAPÍTULO 6 · PUENTE DEL INCA</div>
+    <h2>El alud</h2>
+    <p>El 15 de agosto de 1965 un alud destruyó el Hotel Termas de Puente del Inca. Quedaron en pie los baños y la capilla. Esa misma noche, otro alud cayó sobre Las Cuevas.</p>
+    <p id="endBag"></p>
+    <p class="next">Último capítulo: Las Cuevas y el túnel.</p>
+    <div class="row"><a class="pbtn" id="toGuido" href="lascuevas.html">SEGUIR AL FINAL →</a><button class="pbtn" id="keep" type="button">SEGUIR RECORRIENDO</button><button class="pbtn" id="again" type="button">JUGAR DE NUEVO</button></div>
+  </div>

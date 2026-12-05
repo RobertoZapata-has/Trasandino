@@ -1,0 +1,21 @@
+<div class="ov safe" id="title" hidden>
+    <div class="sub">CAPÍTULO 5 · PUNTA DE VACAS</div>
+    <h1>TRASANDINO</h1>
+    <div class="line">En 1944 volvió el tren internacional después de diez años. En el primer invierno, la nieve lo paró en Punta de Vacas, con dos asesinos a bordo.</div>
+    <div class="warn">Juego de terror. Mejor con auriculares.</div>
+    <button class="pbtn" id="start" type="button">EMPEZAR</button>
+    <a class="back" href="index.html">← Capítulos</a>
+  </div>
+  <div class="ov safe" id="intro" hidden>
+    <p class="small">PUNTA DE VACAS · HOY</p>
+    <p>Pedro baja del micro a Chile en Punta de Vacas. Nieva despacio y el río suena debajo del hielo.</p>
+    <p>En el bolsillo trae el horario marcado y la nota de R. En la cabeza, una sola pregunta: quién es R.</p>
+  </div>
+  <div class="ov safe" id="end" hidden>
+    <div class="k">CAPÍTULO 5 · PUNTA DE VACAS</div>
+    <h2>La nieve</h2>
+    <p>En 1944 el Trasandino volvió a cruzar la cordillera, diez años después del aluvión de 1934. En Punta de Vacas se juntan los ríos Cuevas, Vacas y Tupungato, y nace el río Mendoza.</p>
+    <p id="endBag"></p>
+    <p class="next">Próximo capítulo: Puente del Inca, 1965.</p>
+    <div class="row"><a class="pbtn" id="toGuido" href="puentedelinca.html">SEGUIR A PUENTE DEL INCA →</a><button class="pbtn" id="keep" type="button">SEGUIR RECORRIENDO</button><button class="pbtn" id="again" type="button">JUGAR DE NUEVO</button></div>
+  </div>

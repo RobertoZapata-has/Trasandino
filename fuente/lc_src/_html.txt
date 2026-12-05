@@ -1,0 +1,21 @@
+<div class="ov safe" id="title" hidden>
+    <div class="sub">CAPÍTULO 7 · LAS CUEVAS · EL FINAL</div>
+    <h1>TRASANDINO</h1>
+    <div class="line">En abril de 1910, el primer tren cruzó la cordillera por el túnel de la cumbre. En uno de los vagones venía un muchacho de Liverpool con galera.</div>
+    <div class="warn">Juego de terror. Mejor con auriculares.</div>
+    <button class="pbtn" id="start" type="button">EMPEZAR</button>
+    <a class="back" href="index.html">← Capítulos</a>
+  </div>
+  <div class="ov safe" id="intro" hidden>
+    <p class="small">LAS CUEVAS · HOY</p>
+    <p>Pedro baja del micro en Las Cuevas, la última estación argentina. Más allá, la vía se mete en la montaña y la boca del túnel está tapiada.</p>
+    <p>El Futre ya no le debe nada. Pero todavía no se fue.</p>
+  </div>
+  <div class="ov safe" id="end" hidden>
+    <div class="k">CAPÍTULO 7 · LAS CUEVAS</div>
+    <h2>La cumbre</h2>
+    <p>En abril de 1910 se inauguró el túnel de la cumbre. El último tren lo cruzó en 1984; desde entonces su boca está tapiada.</p>
+    <p id="endBag"></p>
+    <p class="next">FIN. El Trasandino dejó de correr en 1984. Algunos dicen que de noche todavía se escucha el silbato en la cordillera.</p>
+    <div class="row"><a class="pbtn" id="toGuido" href="index.html">VOLVER A LOS CAPÍTULOS</a><button class="pbtn" id="keep" type="button">SEGUIR RECORRIENDO</button><button class="pbtn" id="again" type="button">JUGAR DE NUEVO</button></div>
+  </div>

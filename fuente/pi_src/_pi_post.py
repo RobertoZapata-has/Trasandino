@@ -1,0 +1,26 @@
+b=open('build.py').read()
+def rc(a,c,allow_many=False):
+    global b
+    n=b.count(a); assert n==1 or (allow_many and n>=1),(a[:80],n); b=b.replace(a,c)
+for a,c in [("rd('v_models.js')","rd('w_models.js')"),("rd('v_boot.js')","rd('w_boot.js')"),("rd('v_world.js')","rd('w_world.js')"),("rd('v_scene.js')","rd('w_scene.js')"),("rd('v_story.js')","rd('w_story.js')"),("rd('v_rest.js')","rd('w_rest.js')")]: rc(a,c,True)
+rc("metNelida:false,metSarg:false,sawWatch:false,sosaArrested:false,mardArrested:false,confessed:false,plow:0,plowEnd:false,dawnPhase:false,seenEnd:false,done:false,found:false,nN:0,sN:0};","metRosa:false,revealed:false,aval:null,avalDone:false,escort:false,turned:false,futrePast:false,dawnPhase:false,done:false,found:false,aN:0};")
+rc("{const rd=Math.min(polyInfo(RIO,S.x,S.z).a,polyInfo(RIO_V,S.x,S.z).a);","{const rd=Math.abs(S.z-GZ);")
+rc("{id:'nicho1',p:[NICHOS[0],1.6],cam:[NICHOS[0],4.1],yaw:yawFor(0,-1),l:'Esconderse en el nicho'},{id:'nicho3',p:[NICHOS[2],1.6],cam:[NICHOS[2],4.1],yaw:yawFor(0,-1),l:'Esconderse en el nicho'}",
+   "{id:'banos',p:[BAN[0]+3,BAN[1]-2.6],cam:[BAN[0]+2.6,BAN[1]+.8],yaw:yawFor(0,-1),l:'Esconderse en los baños'},{id:'capilla',p:[CAP_DOOR[0],CAP_DOOR[1]-1],cam:[CAP[0]+1.2,CAP[1]+2.5],yaw:yawFor(0,-1),l:'Esconderse en la capilla'}")
+rc("['¿Quién les dijo a qué hora pasaba?','Hace frío sin cabeza…','No me olvido de las caras…','R… ¿quién firma con R?','No me dejaron ni la cabeza.','Kovač…']",
+   "['Le debo una…','No me olvido de las caras…','Rosa… ¿dónde está Rosa?','El cerro… el cerro se viene…','No me dejaron ni la cabeza.','Ríos…']")
+rc('if(x<-160||x>140||z<-30||z>70)continue;','if(x<-100||x>90||z<-70||z>52)continue;if(Math.abs(z-GZ)<12.5&&!(x>PB.x0&&x<PB.x1))continue;')
+rc("'Pedro se despierta tirado en la nieve, al lado de la vía.'","'Pedro se despierta tirado en la nieve, al lado del puente.'")
+rc("nx=Math.max(-165,Math.min(150,nx));nz=Math.max(-31,Math.min(72,nz));","nx=Math.max(-110,Math.min(100,nx));nz=Math.max(-74,Math.min(54,nz));")
+rc("camera.position.set(-40+Math.cos(a)*16,3.4+Math.sin(T*.11),6+Math.sin(a)*12);camera.lookAt(-62,2.2,0);","camera.position.set(-2+Math.cos(a)*14,-2+Math.sin(T*.11),-30+Math.sin(a)*8);camera.lookAt(-20,-3,-34);")
+rc("<title>Trasandino · Punta de Vacas</title>","<title>Trasandino · Puente del Inca</title>")
+rc('Punta de Vacas en invierno"','el Puente del Inca y el alud de 1965"')
+rc('<div id="era">PUNTA DE VACAS · HOY · NOCHE</div><div id="goal">Bajá hasta la estación</div>','<div id="era">PUENTE DEL INCA · HOY · NOCHE</div><div id="goal">Cruzá el puente hasta la estación</div>')
+rc("Cargando Punta de Vacas…","Cargando Puente del Inca…")
+rc('<h3 id="mapTitle">PUNTA DE VACAS</h3>','<h3 id="mapTitle">PUENTE DEL INCA</h3>')
+rc("HOJAS DE PUNTA DE VACAS</h3>","HOJAS DE PUENTE DEL INCA</h3>")
+rc("open(os.path.join(D,'..','puntavacas.html'),'w')","open(os.path.join(D,'..','puentedelinca.html'),'w')")
+rc("fu=re.sub(r\"const FUTRE_LINES","fu=rep(fu,\"if(!active){g.visible=false;\",\"if(!active){if(!S.futrePast)g.visible=false;\")\nfu=re.sub(r\"const FUTRE_LINES")
+rc("au=rep(au,\"this.wind=loop(500,.6);\"","au=rep(au,\" set(on){\",\" roar(){this.noise(4,100,.75);this.tone(40,3.5,.4,'sawtooth',28)},\\n set(on){\")\nau=rep(au,\"this.wind=loop(500,.6);\"")
+open('build.py','w').write(b)
+print('post ok')
