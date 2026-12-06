@@ -4,7 +4,13 @@ Un juego de terror e historia en primera persona, en el navegador.
 
 Mendoza, sobre las vías del viejo Ferrocarril Trasandino. Siete estaciones, desde Cacheuta hasta Las Cuevas y el túnel de la cumbre, en el límite con Chile. Cada capítulo cuenta un pedazo de la historia del tren, y en cada uno aparece el Futre, el hombre sin cabeza.
 
-**Jugar:** https://robertozapata-has.github.io/trasandino/ (cuando GitHub Pages esté activado)
+**Jugar:** https://robertozapata-has.github.io/Trasandino/
+
+## Instalarlo en el cel
+
+Entrá a la página desde el celular y tocá **Instalar en el cel**. Te queda como una app más, con su ícono, y se abre a pantalla completa.
+
+Ya instalado, ese mismo botón pasa a decir **Jugar sin internet**: baja los 7 capítulos (unos 35 MB) para que se puedan jugar sin conexión. Si no lo tocás, igual se va guardando cada capítulo a medida que lo jugás.
 
 ## Capítulos
 

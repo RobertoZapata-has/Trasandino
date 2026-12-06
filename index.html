@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trasandino · Capítulos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070606">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trasandino">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eater&family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
@@ -66,6 +74,24 @@ h1{margin:.1em 0 .1em;font:400 clamp(54px,11vw,150px)/.92 var(--f-title);letter-
 .play:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
 .play:active{transform:translate(2px,3px)}
 footer{max-width:1080px;margin:30px auto 0;padding:0 16px 48px;text-align:center;font:13px/1.7 var(--f-type);color:#a29a8b}
+[hidden]{display:none!important}
+/* ---------- instalar en el cel ---------- */
+.btn.inst{color:var(--bone);border:1px dashed rgba(239,230,214,.55);background:rgba(10,12,18,.45);gap:10px}
+.btn.inst:hover{border-style:solid;border-color:var(--bone)}
+.btn.inst svg{width:18px;height:18px;flex:none}
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(0,0,0,.6);padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet .card{width:min(460px,100%);background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 22px 18px;box-shadow:0 0 0 1px var(--edge),0 20px 60px rgba(0,0,0,.6);
+  background-image:repeating-linear-gradient(115deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px)}
+.sheet h3{margin:0 0 10px;font:400 30px/1 var(--f-title)}
+.sheet ol{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
+.sheet li{margin:6px 0}
+.sheet .ic{display:inline-block;vertical-align:-3px;width:20px;height:20px;padding:1px 3px;border:1px solid rgba(42,33,27,.35);border-radius:4px;background:#fff8}
+.sheet p{margin:10px 0 0;font-size:14px;line-height:1.5;color:#4a3b2e}
+.sheet a{color:#7a2b1e}
+.sheet .row{display:flex;justify-content:flex-end;margin-top:16px}
+.sheet .close{font:15px/1 var(--f-type);letter-spacing:.12em;min-height:44px;padding:12px 20px;border:0;border-radius:3px;background:var(--ink);color:var(--paper);cursor:pointer}
+.bar{margin-top:10px;height:6px;background:rgba(239,230,214,.18);border-radius:3px;overflow:hidden;max-width:340px}
+.bar i{display:block;height:100%;width:0;background:var(--blood);transition:width .2s}
 @keyframes flicker{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.55}43%{opacity:1}44%{opacity:.75}45%{opacity:1}88%{opacity:1}89%{opacity:.6}90%{opacity:1}}
 @keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
 @media (prefers-reduced-motion:reduce){h1,.hero .bg{animation:none}}
@@ -81,7 +107,8 @@ footer{max-width:1080px;margin:30px auto 0;padding:0 16px 48px;text-align:center
   </div>
   <div class="mark bot">
     <p class="lead">De noche, por las vías del viejo ferrocarril, aparece un inglés elegante y <em>sin cabeza</em> preguntando por su plata. De día, el agua te lleva al pasado.</p>
-    <div class="cta"><a class="btn main" href="cacheuta.html">EMPEZAR · CAPÍTULO 1</a><a class="btn ghost" href="#capitulos">VER LOS 7 CAPÍTULOS</a></div>
+    <div class="cta"><a class="btn main" href="cacheuta.html">EMPEZAR · CAPÍTULO 1</a><a class="btn ghost" href="#capitulos">VER LOS 7 CAPÍTULOS</a><button class="btn inst" id="inst" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><span id="instTxt">INSTALAR EN EL CEL</span></button></div>
+    <div class="bar" id="bar" hidden><i></i></div>
     <div class="warn">Mejor con auriculares.</div>
   </div>
 </header>
@@ -161,4 +188,54 @@ footer{max-width:1080px;margin:30px auto 0;padding:0 16px 48px;text-align:center
   </div>
 </main>
 <footer>Computadora: WASD para caminar, mouse para mirar, E para usar, F linterna, R rezar, Tab libreta.<br>Bajo el agua: Espacio sube y C baja (en el celular, ▲ y ▼).<br>Celular: joystick a la izquierda, arrastrá para mirar, botones a la derecha.</footer>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTit"><div class="card">
+  <h3 id="shTit">Instalar Trasandino</h3>
+  <div id="shBody"></div>
+  <div class="row"><button class="close" id="shClose" type="button">ENTENDIDO</button></div>
+</div></div>
+<script>
+(()=>{
+const PAGES='https://robertozapata-has.github.io/Trasandino/';
+const $=s=>document.querySelector(s);
+const btn=$('#inst'),txt=$('#instTxt'),sheet=$('#sheet'),body=$('#shBody'),bar=$('#bar');
+const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const ua=navigator.userAgent;
+const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const touch=matchMedia('(pointer: coarse)').matches;
+const hosted=/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let deferred=null;
+const SHARE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2a211b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const DOTS='<svg class="ic" viewBox="0 0 24 24" fill="#2a211b"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+function show(html){body.innerHTML=html;sheet.hidden=false;$('#shClose').focus()}
+function hide(){sheet.hidden=true;btn.focus()}
+$('#shClose').onclick=hide;sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)hide()});
+
+if('serviceWorker' in navigator&&hosted)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ya instalado: el botón pasa a ser "guardar todo para jugar sin internet" */
+async function saveAll(){
+  if(!('caches' in window)||!navigator.serviceWorker||!navigator.serviceWorker.controller){show('<p>Abrí el juego una vez con internet y volvé a probar.</p>');return}
+  const files=await fetch('sw.js').then(r=>r.text()).then(t=>JSON.parse(t.match(/ALL=(\[[^\]]*\])/)[1])).catch(()=>null);
+  if(!files){show('<p>No pude leer la lista de archivos. Probá de nuevo con internet.</p>');return}
+  btn.disabled=true;bar.hidden=false;let n=0;
+  for(const f of files){try{await fetch(f)}catch(e){}n++;bar.firstChild.style.width=Math.round(n/files.length*100)+'%';txt.textContent='GUARDANDO… '+Math.round(n/files.length*100)+'%'}
+  txt.textContent='LISTO: SE JUEGA SIN INTERNET';try{localStorage.setItem('trasOffline','1')}catch(e){}
+}
+if(standalone){
+  let done=false;try{done=localStorage.getItem('trasOffline')==='1'}catch(e){}
+  if(!done){txt.textContent='JUGAR SIN INTERNET (35 MB)';btn.hidden=false;btn.onclick=saveAll}
+  return;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
+addEventListener('appinstalled',()=>{deferred=null;txt.textContent='¡INSTALADO!';setTimeout(()=>btn.hidden=true,2500)});
+if(touch||ios)btn.hidden=false;
+btn.onclick=async()=>{
+  if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')txt.textContent='INSTALANDO…';return}
+  if(!hosted){show('<p>Desde acá no se puede instalar. Abrí el juego desde su página de GitHub y tocá de nuevo <b>Instalar en el cel</b>:</p><p><a href="'+PAGES+'" target="_blank" rel="noopener">'+PAGES.replace('https://','')+'</a></p>');return}
+  if(ios)show('<ol><li>Tocá el botón <b>Compartir</b> '+SHARE+' (abajo en Safari, arriba en Chrome).</li><li>Bajá y elegí <b>Agregar a inicio</b>.</li><li>Tocá <b>Agregar</b>. Te queda el ícono de la T en la pantalla del cel.</li></ol>');
+  else show('<ol><li>Abrí el menú del navegador '+DOTS+' (arriba a la derecha).</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li><li>Confirmá. Te queda el ícono de la T en la pantalla del cel.</li></ol><p>Si no aparece, esperá unos segundos con la página abierta y probá de nuevo.</p>');
+};
+})();
+</script>
 </body></html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trasandino · Capítulos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070606">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trasandino">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eater&family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* VOICE: un juego de terror e historia, de noche en la cordillera.
+   IDEA: el afiche de una película de terror vieja pegado en una estación abandonada; los capítulos son boletos de tren.
+   PICTURE: la portada es una escena del juego: el Futre sin cabeza esperando frente a la boca tapiada del túnel.
+   COLOUR and TYPE: noche azul, hueso y rojo sangre. Eater para el título, Special Elite (máquina de escribir) para rótulos, Literata para leer.
+   LAYOUT: portada a pantalla completa, después los siete capítulos como boletos, de a dos, y el final a lo ancho. */
+:root{color-scheme:dark;--night:#0a0c12;--ink:#2a211b;--bone:#efe6d6;--paper:#f2e8d2;--edge:#c9b38a;--blood:#b3261e;--blood2:#e0463b;--blue:#9fb6e8;--muted:#b9ae9c;
+  --f-title:'Eater','Metal Mania','Georgia',serif;--f-type:'Special Elite','Courier New',monospace;--f-body:'Literata','Georgia',serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:var(--bone);font:16px/1.55 var(--f-body);overflow-x:clip}
+a{color:inherit}
+/* ---------- portada ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:24px;padding:calc(64px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) clamp(28px,5vh,56px) max(20px,env(safe-area-inset-left,0px));overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;background:#0b0e16 url(portada.jpg) 44% 60%/cover no-repeat;z-index:-2;transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 70% 60% at 46% 55%,transparent 30%,rgba(5,6,10,.5) 75%,rgba(5,6,10,.9) 100%),
+  linear-gradient(180deg,rgba(5,6,10,.85) 0%,rgba(5,6,10,.35) 24%,transparent 40%,transparent 64%,rgba(5,6,10,.8) 82%,var(--night) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));font:13px/1.3 var(--f-type);color:var(--muted);letter-spacing:.06em}
+.top b{color:var(--bone);font-weight:400}
+.mark{text-align:center;max-width:1100px}
+.mark.bot{max-width:760px}
+.kicker{font:clamp(12px,1.6vw,15px)/1.3 var(--f-type);letter-spacing:.16em;color:var(--bone);text-shadow:0 1px 6px #000,0 0 2px #000}
+h1{margin:.1em 0 .1em;font:400 clamp(54px,11vw,150px)/.92 var(--f-title);letter-spacing:.02em;color:var(--bone);
+  text-shadow:0 0 1px #fff3,0 3px 0 #2a0d0a,0 0 26px rgba(179,38,30,.55),0 0 70px rgba(179,38,30,.35);animation:flicker 7s infinite steps(1)}
+.lead{margin:0 auto;max-width:46ch;text-shadow:0 1px 8px #000;font-size:clamp(16px,2.1vw,19px);line-height:1.5;color:#e9e1d3;text-wrap:balance}
+.lead em{color:var(--blood2);font-style:normal}
+.cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:3px;font:15px/1 var(--f-type);letter-spacing:.12em;text-decoration:none;transition:transform .15s,background .15s}
+.btn.main{background:var(--blood);color:#fff4ea;box-shadow:0 0 0 1px #ff8a7a55 inset,0 8px 30px rgba(179,38,30,.35)}
+.btn.main:hover{background:#c92e24}
+.btn.ghost{color:var(--bone);border:1px solid rgba(239,230,214,.4);background:rgba(10,12,18,.35);backdrop-filter:blur(2px)}
+.btn.ghost:hover{border-color:var(--bone)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn:active{transform:translateY(2px)}
+.warn{margin-top:14px;font:13px/1.3 var(--f-type);color:var(--muted);letter-spacing:.05em}
+/* ---------- capítulos ---------- */
+.band{padding:clamp(36px,6vw,72px) max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.sec{max-width:1080px;margin:0 auto 26px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px dashed rgba(239,230,214,.25);padding-bottom:12px}
+.sec h2{margin:0;font:400 clamp(30px,5vw,46px)/1 var(--f-title);color:var(--bone)}
+.sec p{margin:0;font:14px/1.4 var(--f-type);color:var(--muted)}
+.grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.tk{position:relative;background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--edge),6px 8px 0 rgba(0,0,0,.45);
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.5),transparent 60%),repeating-linear-gradient(115deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px)}
+.tk.fin{grid-column:1/-1}
+.tk .img{position:relative;aspect-ratio:16/9;background:#222 center/cover no-repeat;border-bottom:3px solid var(--ink);filter:saturate(.9) contrast(1.05)}
+.tk.fin .img{aspect-ratio:21/9}
+.tk .n{position:absolute;left:12px;top:12px;font:13px/1 var(--f-type);letter-spacing:.14em;padding:6px 9px 5px;background:var(--bone);color:var(--ink);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.tk.fin .n{background:var(--blood);color:#fff4ea}
+.tk .body{position:relative;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+/* troquel de boleto */
+.tk .body::before{content:"";position:absolute;left:0;right:0;top:-1px;height:0;border-top:2px dashed rgba(42,33,27,.35)}
+.tk h3{margin:0;font:400 clamp(26px,3.6vw,36px)/1 var(--f-title);color:var(--ink)}
+.tk .when{font:14px/1.3 var(--f-type);color:#7a2b1e;letter-spacing:.04em}
+.tk p{margin:0;font-size:15px;line-height:1.5;max-width:58ch;text-wrap:pretty}
+.tk ul{margin:2px 0 0;padding:0 0 0 18px;font-size:14px;line-height:1.5;color:#4a3b2e}
+.play{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font:15px/1 var(--f-type);letter-spacing:.14em;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:3px;padding:12px 22px;box-shadow:4px 5px 0 rgba(0,0,0,.25)}
+.play:hover{background:#3d2f25}
+.play:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+.play:active{transform:translate(2px,3px)}
+footer{max-width:1080px;margin:30px auto 0;padding:0 16px 48px;text-align:center;font:13px/1.7 var(--f-type);color:#a29a8b}
+[hidden]{display:none!important}
+/* ---------- instalar en el cel ---------- */
+.btn.inst{color:var(--bone);border:1px dashed rgba(239,230,214,.55);background:rgba(10,12,18,.45);gap:10px}
+.btn.inst:hover{border-style:solid;border-color:var(--bone)}
+.btn.inst svg{width:18px;height:18px;flex:none}
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(0,0,0,.6);padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet .card{width:min(460px,100%);background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 22px 18px;box-shadow:0 0 0 1px var(--edge),0 20px 60px rgba(0,0,0,.6);
+  background-image:repeating-linear-gradient(115deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px)}
+.sheet h3{margin:0 0 10px;font:400 30px/1 var(--f-title)}
+.sheet ol{margin:0;padding-left:22px;font-size:16px;line-height:1.55}
+.sheet li{margin:6px 0}
+.sheet .ic{display:inline-block;vertical-align:-3px;width:20px;height:20px;padding:1px 3px;border:1px solid rgba(42,33,27,.35);border-radius:4px;background:#fff8}
+.sheet p{margin:10px 0 0;font-size:14px;line-height:1.5;color:#4a3b2e}
+.sheet a{color:#7a2b1e}
+.sheet .row{display:flex;justify-content:flex-end;margin-top:16px}
+.sheet .close{font:15px/1 var(--f-type);letter-spacing:.12em;min-height:44px;padding:12px 20px;border:0;border-radius:3px;background:var(--ink);color:var(--paper);cursor:pointer}
+.bar{margin-top:10px;height:6px;background:rgba(239,230,214,.18);border-radius:3px;overflow:hidden;max-width:340px}
+.bar i{display:block;height:100%;width:0;background:var(--blood);transition:width .2s}
+@keyframes flicker{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.55}43%{opacity:1}44%{opacity:.75}45%{opacity:1}88%{opacity:1}89%{opacity:.6}90%{opacity:1}}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
+@media (prefers-reduced-motion:reduce){h1,.hero .bg{animation:none}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.tk.fin .img{aspect-ratio:16/9}.top span:last-child{display:none}}
+</style></head>
+<body>
+<header class="hero">
+  <div class="bg" role="img" aria-label="De noche y con nieve, un señor de galera y sin cabeza espera parado sobre la vía, frente a la boca tapiada del túnel de 1910"></div>
+  <div class="top"><span><b>F.C. TRASANDINO</b> · MENDOZA</span><span>1910 · 1934 · 1943 · 1944 · 1965 · 1979</span></div>
+  <div class="mark">
+    <div class="kicker">UN JUEGO DE TERROR E HISTORIA</div>
+    <h1>TRASANDINO</h1>
+  </div>
+  <div class="mark bot">
+    <p class="lead">De noche, por las vías del viejo ferrocarril, aparece un inglés elegante y <em>sin cabeza</em> preguntando por su plata. De día, el agua te lleva al pasado.</p>
+    <div class="cta"><a class="btn main" href="cacheuta.html">EMPEZAR · CAPÍTULO 1</a><a class="btn ghost" href="#capitulos">VER LOS 7 CAPÍTULOS</a><button class="btn inst" id="inst" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><span id="instTxt">INSTALAR EN EL CEL</span></button></div>
+    <div class="bar" id="bar" hidden><i></i></div>
+    <div class="warn">Mejor con auriculares.</div>
+  </div>
+</header>
+<main class="band" id="capitulos">
+  <div class="sec"><h2>Siete estaciones</h2><p>De Cacheuta a la cumbre, en el orden de la historia.</p></div>
+  <div class="grid">
+    <article class="tk">
+      <div class="img" style="background-image:url(hub_cacheuta.jpg)" role="img" aria-label="El Gran Hotel de Cacheuta y la torre del ascensor, en 1934"><span class="n">CAPÍTULO 1</span></div>
+      <div class="body">
+        <h3>Cacheuta</h3>
+        <div class="when">10 de enero de 1934 · el aluvión</div>
+        <p>Hoy solo quedan la torre y las ruinas del Gran Hotel. Juntá las hojas entre las piedras, tocá el agua termal y viví la tarde en que el río bajó de la cordillera.</p>
+        <ul><li>Radar del Futre, linterna y escondites</li><li>Escape del aluvión hasta el tren</li></ul>
+        <a class="play" href="cacheuta.html">JUGAR</a>
+      </div>
+    </article>
+    <article class="tk">
+      <div class="img" style="background-image:url(hub_guido.jpg)" role="img" aria-label="La estación Guido de noche, iluminada con la linterna"><span class="n">CAPÍTULO 2</span></div>
+      <div class="body">
+        <h3>Guido</h3>
+        <div class="when">Setiembre de 1943 · la paga</div>
+        <p>La estación del kilómetro 67. Un pozo de agua que lleva a 1943, un croata que escribe cartas que nunca salen, y la paga de octubre que nunca apareció.</p>
+        <ul><li>Viaje en el tren de pasajeros hasta Uspallata</li><li>Elegí dónde esconder la lata</li></ul>
+        <a class="play" href="guido.html">JUGAR</a>
+      </div>
+    </article>
+    <article class="tk">
+      <div class="img" style="background-image:url(hub_potrerillos.jpg)" role="img" aria-label="La estación Potrerillos y el tanque de agua en 1979"><span class="n">CAPÍTULO 3</span></div>
+      <div class="body">
+        <h3>Potrerillos</h3>
+        <div class="when">21 de septiembre de 1979 · el último tren</div>
+        <p>Bajo el agua del dique quedó el pueblo viejo. Buceá entre las ruinas de noche, subí por el tanque de agua y despedí al último tren de pasajeros del Trasandino.</p>
+        <ul><li>Buceo con aire limitado y sonar</li><li>Edificios con texturas y luz horneadas en Blender</li></ul>
+        <a class="play" href="potrerillos.html">JUGAR</a>
+      </div>
+    </article>
+    <article class="tk">
+      <div class="img" style="background-image:url(hub_uspallata.jpg)" role="img" aria-label="Las Bóvedas de Uspallata entre los álamos, en 1943"><span class="n">CAPÍTULO 4</span></div>
+      <div class="body">
+        <h3>Uspallata</h3>
+        <div class="when">2 de octubre de 1943 · los dos hombres</div>
+        <p>Dos forasteros preguntan a qué hora pasa el pagador. Volvé a la tarde antes del crimen, escuchá sin que te vean y llegá al andén antes del tren de las 16.40.</p>
+        <ul><li>Sigilo: si los forasteros te ven, te echan</li><li>Hornos de fundición del siglo XVIII</li></ul>
+        <a class="play" href="uspallata.html">JUGAR</a>
+      </div>
+    </article>
+    <article class="tk">
+      <div class="img" style="background-image:url(hub_puntavacas.jpg)" role="img" aria-label="El tren internacional detenido por la nieve en Punta de Vacas, 1944"><span class="n">CAPÍTULO 5</span></div>
+      <div class="body">
+        <h3>Punta de Vacas</h3>
+        <div class="when">Julio de 1944 · la nieve</div>
+        <p>Vuelve el tren internacional y la nieve lo para con los dos asesinos a bordo. Conseguí una prueba, convencé al sargento y encontrá al otro en el cobertizo antes del quitanieves.</p>
+        <ul><li>Carrera contra el quitanieves</li><li>Cobertizo a oscuras sobre la vía</li></ul>
+        <a class="play" href="puntavacas.html">JUGAR</a>
+      </div>
+    </article>
+    <article class="tk">
+      <div class="img" style="background-image:url(hub_puentedelinca.jpg)" role="img" aria-label="La estación y el Hotel Termas de Puente del Inca al pie del cerro, en 1965"><span class="n">CAPÍTULO 6</span></div>
+      <div class="body">
+        <h3>Puente del Inca</h3>
+        <div class="when">15 de agosto de 1965 · el alud</div>
+        <p>Bajá a los baños debajo del puente de piedra y volvé al domingo del alud. Rosa, la mucama de Cacheuta, trabaja en el hotel. Esta vez el que te debe una te va a ayudar.</p>
+        <ul><li>Rosa te sigue: llevala a la capilla</li><li>El puente natural y el hotel</li></ul>
+        <a class="play" href="puentedelinca.html">JUGAR</a>
+      </div>
+    </article>
+    <article class="tk fin">
+      <div class="img" style="background-image:url(hub_lascuevas.jpg)" role="img" aria-label="El túnel de la cumbre adornado con banderas en 1910, y un joven de galera junto a la vía"><span class="n">CAPÍTULO 7 · EL FINAL</span></div>
+      <div class="body">
+        <h3>Las Cuevas</h3>
+        <div class="when">Hoy, y abril de 1910 · la cumbre</div>
+        <p>La última estación argentina. Subí al tren fantasma, cruzá el túnel de la cumbre siguiendo la luz del Futre y llegá hasta la raya que separa dos países, donde todo empezó.</p>
+        <ul><li>Trenes que vienen de frente: metete en los refugios del túnel</li><li>El túnel de 1910, con banderas y faroles</li></ul>
+        <a class="play" href="lascuevas.html">JUGAR</a>
+      </div>
+    </article>
+  </div>
+</main>
+<footer>Computadora: WASD para caminar, mouse para mirar, E para usar, F linterna, R rezar, Tab libreta.<br>Bajo el agua: Espacio sube y C baja (en el celular, ▲ y ▼).<br>Celular: joystick a la izquierda, arrastrá para mirar, botones a la derecha.</footer>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTit"><div class="card">
+  <h3 id="shTit">Instalar Trasandino</h3>
+  <div id="shBody"></div>
+  <div class="row"><button class="close" id="shClose" type="button">ENTENDIDO</button></div>
+</div></div>
+<script>
+(()=>{
+const PAGES='https://robertozapata-has.github.io/Trasandino/';
+const $=s=>document.querySelector(s);
+const btn=$('#inst'),txt=$('#instTxt'),sheet=$('#sheet'),body=$('#shBody'),bar=$('#bar');
+const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const ua=navigator.userAgent;
+const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const touch=matchMedia('(pointer: coarse)').matches;
+const hosted=/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let deferred=null;
+const SHARE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2a211b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const DOTS='<svg class="ic" viewBox="0 0 24 24" fill="#2a211b"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+function show(html){body.innerHTML=html;sheet.hidden=false;$('#shClose').focus()}
+function hide(){sheet.hidden=true;btn.focus()}
+$('#shClose').onclick=hide;sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)hide()});
+
+if('serviceWorker' in navigator&&hosted)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ya instalado: el botón pasa a ser "guardar todo para jugar sin internet" */
+async function saveAll(){
+  if(!('caches' in window)||!navigator.serviceWorker||!navigator.serviceWorker.controller){show('<p>Abrí el juego una vez con internet y volvé a probar.</p>');return}
+  const files=await fetch('sw.js').then(r=>r.text()).then(t=>JSON.parse(t.match(/ALL=(\[[^\]]*\])/)[1])).catch(()=>null);
+  if(!files){show('<p>No pude leer la lista de archivos. Probá de nuevo con internet.</p>');return}
+  btn.disabled=true;bar.hidden=false;let n=0;
+  for(const f of files){try{await fetch(f)}catch(e){}n++;bar.firstChild.style.width=Math.round(n/files.length*100)+'%';txt.textContent='GUARDANDO… '+Math.round(n/files.length*100)+'%'}
+  txt.textContent='LISTO: SE JUEGA SIN INTERNET';try{localStorage.setItem('trasOffline','1')}catch(e){}
+}
+if(standalone){
+  let done=false;try{done=localStorage.getItem('trasOffline')==='1'}catch(e){}
+  if(!done){txt.textContent='JUGAR SIN INTERNET (35 MB)';btn.hidden=false;btn.onclick=saveAll}
+  return;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
+addEventListener('appinstalled',()=>{deferred=null;txt.textContent='¡INSTALADO!';setTimeout(()=>btn.hidden=true,2500)});
+if(touch||ios)btn.hidden=false;
+btn.onclick=async()=>{
+  if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==='accepted')txt.textContent='INSTALANDO…';return}
+  if(!hosted){show('<p>Desde acá no se puede instalar. Abrí el juego desde su página de GitHub y tocá de nuevo <b>Instalar en el cel</b>:</p><p><a href="'+PAGES+'" target="_blank" rel="noopener">'+PAGES.replace('https://','')+'</a></p>');return}
+  if(ios)show('<ol><li>Tocá el botón <b>Compartir</b> '+SHARE+' (abajo en Safari, arriba en Chrome).</li><li>Bajá y elegí <b>Agregar a inicio</b>.</li><li>Tocá <b>Agregar</b>. Te queda el ícono de la T en la pantalla del cel.</li></ol>');
+  else show('<ol><li>Abrí el menú del navegador '+DOTS+' (arriba a la derecha).</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li><li>Confirmá. Te queda el ícono de la T en la pantalla del cel.</li></ol><p>Si no aparece, esperá unos segundos con la página abierta y probá de nuevo.</p>');
+};
+})();
+</script>
+</body></html>
